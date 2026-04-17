@@ -10,7 +10,7 @@ This project explores the intersection of **IoT** and **Machine Learning** by de
 ## 📸 Hardware & Setup
 To identify scents, I utilized the **Bosch BME688 development kit**. This sensor measures gas resistance ($\Omega$) across various temperature cycles to create a unique chemical fingerprint for volatile organic compounds (VOCs).
 
-<img src="assets/sensor_setup.png" alt="Bosch BME688 Sensor Setup" width="500">
+<img src="assets/BME Sensor.png" alt="Bosch BME688 Sensor Setup" width="500">
 *Figure 1: The Bosch BME688 sensor integrated for real-time gas sampling.*
 
 ---
@@ -18,14 +18,10 @@ To identify scents, I utilized the **Bosch BME688 development kit**. This sensor
 ## 🧠 Model Training & Performance
 The model was trained by collecting specimens of different perfumes and essential oils. By analyzing raw resistance data, I established clear classification clusters for each identity.
 
-### Scent Signature Analysis
-<img src="assets/result_graph.png" alt="Gas Resistance Graph" width="600">
-*Figure 2: Visualization of gas resistance ($\Omega$) variance between different scent profiles.*
-
 ### Confusion Matrix & Accuracy
 To validate the model, I generated a Confusion Matrix to track True Positives and False Positives across scent classes.
 
-<img src="assets/confusion_matrix.png" alt="Confusion Matrix" width="500">
+<img src="assets/Confusion Matrix.png" alt="Confusion Matrix" width="500">
 *Figure 3: Model performance across User A, User B, and Neutral Air classes.*
 
 ---
@@ -38,7 +34,7 @@ I developed a **Customer Dashboard** (Frontend App) that allows users to visuali
 * **Active Settings:** Shows current adjustments for lighting (Color/Intensity), Music (Playlists), and Temperature.
 * **History Log:** Tracks when different users entered the room.
 
-<img src="assets/frontend.png" alt="Customer Dashboard Frontend" width="600">
+<img src="assets/Frontend.png" alt="Customer Dashboard Frontend" width="600">
 *Figure 4: Interface of the Frontend App showing personalized smart home settings.*
 
 ### 🤝 Multi-User Conflict Resolution (Compromise Logic)
