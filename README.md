@@ -8,48 +8,51 @@ This project explores the intersection of **IoT** and **Machine Learning** by de
 ---
 
 ## 📸 Hardware & Setup
-To identify scents, I utilized the Bosch BME688 development kit. This sensor doesn't just "smell"; it measures gas resistance across various temperature cycles to create a unique chemical fingerprint.
+To identify scents, I utilized the **Bosch BME688 development kit**. This sensor measures gas resistance ($\Omega$) across various temperature cycles to create a unique chemical fingerprint for volatile organic compounds (VOCs).
 
-![Bosch BME688 Sensor Setup](assets/BME Sensor.png)
+<img src="assets/sensor_setup.png" alt="Bosch BME688 Sensor Setup" width="500">
 *Figure 1: The Bosch BME688 sensor integrated for real-time gas sampling.*
 
 ---
 
-## 🚀 How it Works
-1.  **Olfactory Sensing:** The BME688 sensor detects Volatile Organic Compounds (VOCs) at the part-per-billion (ppb) level.
-2.  **Scent Fingerprinting:** Specific "scent signatures" are created by analyzing gas resistance patterns across multiple temperature cycles.
-3.  **Neural Classification:** The **BME AI Studio** processes these patterns to classify the scent into pre-defined user profiles.
-4.  **Automation Trigger:** Upon high-probability classification, the system sends a signal to a smart home hub via BLE to adjust lighting or climate.
+## 🧠 Model Training & Performance
+The model was trained by collecting specimens of different perfumes and essential oils. By analyzing raw resistance data, I established clear classification clusters for each identity.
+
+### Scent Signature Analysis
+<img src="assets/result_graph.png" alt="Gas Resistance Graph" width="600">
+*Figure 2: Visualization of gas resistance ($\Omega$) variance between different scent profiles.*
+
+### Confusion Matrix & Accuracy
+To validate the model, I generated a Confusion Matrix to track True Positives and False Positives across scent classes.
+
+<img src="assets/confusion_matrix.png" alt="Confusion Matrix" width="500">
+*Figure 3: Model performance across User A, User B, and Neutral Air classes.*
 
 ---
 
-## 🧠 Model Training & Results
-The model was trained by collecting specimens of different perfumes and essential oils. By analyzing the raw resistance data, I established clear clusters for each "identity."
+## 📱 Frontend & User Experience
+I developed a **Customer Dashboard** (Frontend App) that allows users to visualize how the home environment reacts to their presence in real-time.
 
-### Scent Signature Visualization
-![Gas Resistance Graph](assets/Confusion Matrix.png)
-*Figure 2: Confusion Matrix.*
+### Features:
+* **Real-Time Status:** Displays which user is currently "smelled" by the sensor.
+* **Active Settings:** Shows current adjustments for lighting (Color/Intensity), Music (Playlists), and Temperature.
+* **History Log:** Tracks when different users entered the room.
 
-### 📉 Performance Comparison
-The model demonstrates high accuracy in distinguishing between registered users and ambient air.
+<img src="assets/frontend.png" alt="Customer Dashboard Frontend" width="600">
+*Figure 4: Interface of the Frontend App showing personalized smart home settings.*
 
-| Scent Category | Detection Probability | Environmental Stability | Automation Trigger |
-| :--- | :--- | :--- | :--- |
-| **User A (Perfume 1)** | 94% | High | Light/Music |
-| **User B (Perfume 2)** | 91% | Medium | Climate Control |
-| **Neutral Air** | 99% | High | None (Standby) |
+### 🤝 Multi-User Conflict Resolution (Compromise Logic)
+A key feature of the system is the **Smart Compromise Algorithm**. When the sensor detects multiple registered users in the room simultaneously:
+1.  **Climate:** Averages the preferred temperatures of all detected users for optimal comfort.
+2.  **Lighting:** Selects a neutral color palette that satisfies both user preferences.
+3.  **Music:** Creates a shared "Conflict-Free" playlist based on overlapping genres.
 
 ---
 
 ## 📂 Repository Structure
-* **`data/`**: Sample raw gas resistance logs from specimen testing.
-* **`models/`**: Exported configuration files from BME AI Studio.
-* **`assets/`**: Images and graphs used in this documentation.
-* **`notebooks/`**: Python scripts for data visualization.
-
-## 🎓 Project Context
-This project was developed as part of a technical showcase for **Data Science 2**, demonstrating the practical application of the **BME688** sensor in the future of smart living.
-
----
-**Author:** [Mitalee Garg](https://www.linkedin.com/in/mitaleegarg)  
-**Specialization:** AI/ML Engineering | M.Sc. TU Darmstadt
+```text
+Smart-Home-Digital-Nose-AI/
+├── data/           # Sample raw gas resistance logs from specimen testing
+├── models/         # Exported configuration files from BME AI Studio
+├── assets/         # Images, Confusion Matrix, and graphs (sensor_setup.png, result_graph.png, confusion_matrix.png, frontend.png)
+└── notebooks/      # Python scripts for data visualizationeering | M.Sc. TU Darmstadt
